@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_arm": {
+      "conditions": {
+        "items": [
+          {
+            "items": "conveyorbelts:iron_robotic_arm"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "conveyorbelts:iron_filter_robotic_arm"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_arm"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "conveyorbelts:iron_filter_robotic_arm"
+    ]
+  }
+}

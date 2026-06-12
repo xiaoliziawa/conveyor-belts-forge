@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": {
+      "item": "conveyorbelts:wood_conveyor_belt"
+    },
+    "D": {
+      "item": "minecraft:diamond"
+    },
+    "I": {
+      "tag": "minecraft:planks"
+    },
+    "N": {
+      "item": "minecraft:note_block"
+    }
+  },
+  "pattern": [
+    "INI",
+    "BDB",
+    " B "
+  ],
+  "result": {
+    "count": 2,
+    "id": "conveyorbelts:wood_filter_conveyor_belt"
+  }
+}
