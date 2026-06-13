@@ -42,16 +42,16 @@ public class RoboticArmBlockEntityRenderer<T extends RoboticArmBlockEntity> impl
 
         if(ARM_MODEL_TEXTURE == null){
             if(blockEntity instanceof WoodRoboticArmBlockEntity || blockEntity instanceof WoodFilterRoboticArmBlockEntity){
-                ARM_MODEL_TEXTURE = new ResourceLocation(ConveyorBelts.MOD_ID, "textures/block/wood_robotic_arm_model.png");
+                ARM_MODEL_TEXTURE = ResourceLocation.fromNamespaceAndPath(ConveyorBelts.MOD_ID, "textures/block/wood_robotic_arm_model.png");
             }
             if(blockEntity instanceof IronRoboticArmBlockEntity || blockEntity instanceof IronFilterRoboticArmBlockEntity){
-                ARM_MODEL_TEXTURE = new ResourceLocation(ConveyorBelts.MOD_ID, "textures/block/iron_robotic_arm_model.png");
+                ARM_MODEL_TEXTURE = ResourceLocation.fromNamespaceAndPath(ConveyorBelts.MOD_ID, "textures/block/iron_robotic_arm_model.png");
             }
             if(blockEntity instanceof GoldRoboticArmBlockEntity || blockEntity instanceof GoldFilterRoboticArmBlockEntity){
-                ARM_MODEL_TEXTURE = new ResourceLocation(ConveyorBelts.MOD_ID, "textures/block/gold_robotic_arm_model.png");
+                ARM_MODEL_TEXTURE = ResourceLocation.fromNamespaceAndPath(ConveyorBelts.MOD_ID, "textures/block/gold_robotic_arm_model.png");
             }
             if(blockEntity instanceof NetheriteRoboticArmBlockEntity || blockEntity instanceof NetheriteFilterRoboticArmBlockEntity){
-                ARM_MODEL_TEXTURE = new ResourceLocation(ConveyorBelts.MOD_ID, "textures/block/netherite_robotic_arm_model.png");
+                ARM_MODEL_TEXTURE = ResourceLocation.fromNamespaceAndPath(ConveyorBelts.MOD_ID, "textures/block/netherite_robotic_arm_model.png");
             }
         }
 
@@ -99,8 +99,7 @@ public class RoboticArmBlockEntityRenderer<T extends RoboticArmBlockEntity> impl
                 maxYofOutline = 1f;
             }
             else {
-                maxYofOutline = reachingToBlockState.getBlock().getShape(
-                        reachingToBlockState,
+                maxYofOutline = reachingToBlockState.getShape(
                         blockEntity.getLevel(),
                         blockEntity.getBlockPos(),
                         CollisionContext.empty()
@@ -123,7 +122,7 @@ public class RoboticArmBlockEntityRenderer<T extends RoboticArmBlockEntity> impl
         );
 
         VertexConsumer vertexConsumer = vertexConsumers.getBuffer(RenderType.entitySolid(ARM_MODEL_TEXTURE));
-        armModel.renderToBuffer(matrices, vertexConsumer, light, overlay, 1.0f, 1.0f, 1.0f, 1.0f);
+        armModel.renderToBuffer(matrices, vertexConsumer, light, overlay, 0xFFFFFFFF);
 
         if(blockEntity.actuallyHoldingItem && !blockEntity.getItem(0).isEmpty()){
             ItemStack itemStack = blockEntity.getItem(0);

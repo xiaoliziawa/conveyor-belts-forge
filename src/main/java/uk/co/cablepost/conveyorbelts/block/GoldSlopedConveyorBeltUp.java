@@ -46,6 +46,6 @@ public class GoldSlopedConveyorBeltUp extends SlopedConveyorBeltUp {
     }
 
     public ResourceLocation getNextCycleBeltType(){
-        return new ResourceLocation(ConveyorBelts.MOD_ID, "gold_sloped_conveyor_belt_down");
+        return ResourceLocation.fromNamespaceAndPath(ConveyorBelts.MOD_ID, "gold_sloped_conveyor_belt_down");
     }
 }

@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "B": {
+      "item": "minecraft:netherite_ingot"
+    },
+    "C": {
+      "item": "minecraft:copper_ingot"
+    },
+    "P": {
+      "item": "minecraft:polished_blackstone_pressure_plate"
+    }
+  },
+  "pattern": [
+    "BCB",
+    " B ",
+    "PPP"
+  ],
+  "result": {
+    "count": 10,
+    "id": "conveyorbelts:netherite_robotic_arm"
+  }
+}

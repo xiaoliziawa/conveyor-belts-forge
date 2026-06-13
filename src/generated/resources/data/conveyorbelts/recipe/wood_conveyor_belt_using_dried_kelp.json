@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "L": {
+      "item": "minecraft:dried_kelp"
+    },
+    "P": {
+      "tag": "minecraft:planks"
+    },
+    "W": {
+      "tag": "minecraft:logs"
+    }
+  },
+  "pattern": [
+    "PLP",
+    "W W"
+  ],
+  "result": {
+    "count": 16,
+    "id": "conveyorbelts:wood_conveyor_belt"
+  }
+}

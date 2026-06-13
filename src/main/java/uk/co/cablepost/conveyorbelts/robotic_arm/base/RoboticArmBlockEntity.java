@@ -24,13 +24,15 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.entity.HopperBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraftforge.common.capabilities.ForgeCapabilities;
-import net.minecraftforge.items.IItemHandler;
-import net.minecraftforge.items.ItemHandlerHelper;
+import net.minecraft.core.HolderLookup;
+import net.neoforged.neoforge.capabilities.Capabilities;
+import net.neoforged.neoforge.items.IItemHandler;
+import net.neoforged.neoforge.items.ItemHandlerHelper;
 import org.jetbrains.annotations.Nullable;
 import uk.co.cablepost.conveyorbelts.blockEntity.ConveyorBeltBlockEntity;
 import uk.co.cablepost.conveyorbelts.blockEntity.FilterConveyorBeltBlockEntity;
 import uk.co.cablepost.conveyorbelts.robotic_arm.base.util.GetCanMoveResp;
+import uk.co.cablepost.conveyorbelts.util.ItemFilters;
 
 import java.util.stream.IntStream;
 
@@ -54,22 +56,22 @@ public class RoboticArmBlockEntity extends BlockEntity implements MenuProvider, 
     }
 
     @Override
-    public void saveAdditional(CompoundTag tag) {
+    public void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
 
-        ContainerHelper.saveAllItems(tag, items);
+        ContainerHelper.saveAllItems(tag, items, registries);
         tag.putInt("MovementProgress", movementProgress);
         tag.putBoolean("ActuallyHoldingItem", actuallyHoldingItem);
 
         tag.putInt("InsertMode", insertMode);
 
-        super.saveAdditional(tag);
+        super.saveAdditional(tag, registries);
     }
 
     @Override
-    public void load(CompoundTag tag) {
-        super.load(tag);
+    public void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+        super.loadAdditional(tag, registries);
 
-        ContainerHelper.loadAllItems(tag, items);
+        ContainerHelper.loadAllItems(tag, items, registries);
         movementProgress = tag.getInt("MovementProgress");
         actuallyHoldingItem = tag.getBoolean("ActuallyHoldingItem");
 
@@ -83,8 +85,8 @@ public class RoboticArmBlockEntity extends BlockEntity implements MenuProvider, 
     }
 
     @Override
-    public CompoundTag getUpdateTag() {
-        return saveWithoutMetadata();
+    public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
+        return saveWithoutMetadata(registries);
     }
 
     public static int PROPERTY_DELEGATE_SIZE = 1;
@@ -151,15 +153,15 @@ public class RoboticArmBlockEntity extends BlockEntity implements MenuProvider, 
 
             Container outputInventory = HopperBlockEntity.getContainerAt(level, pos.relative(state.getValue(RoboticArmBlock.FACING)));
 
+            BlockPos outputPos = pos.relative(state.getValue(RoboticArmBlock.FACING));
             IItemHandler outputItemHandler = null;
-            BlockEntity outputBE = level.getBlockEntity(pos.relative(state.getValue(RoboticArmBlock.FACING)));
-            if (outputBE != null && blockEntity.insertMode != RoboticArmBlockEntity.INSERT_MODE_NONE) {
+            if (level.getBlockEntity(outputPos) != null && blockEntity.insertMode != RoboticArmBlockEntity.INSERT_MODE_NONE) {
                 Direction outputDir = state.getValue(RoboticArmBlock.FACING).getOpposite();
                 if (blockEntity.insertMode == RoboticArmBlockEntity.INSERT_MODE_SIDE || blockEntity.insertMode == RoboticArmBlockEntity.INSERT_MODE_SIDE_TOP) {
-                    outputItemHandler = outputBE.getCapability(ForgeCapabilities.ITEM_HANDLER, outputDir).resolve().orElse(null);
+                    outputItemHandler = level.getCapability(Capabilities.ItemHandler.BLOCK, outputPos, outputDir);
                 }
                 if (outputItemHandler == null && (blockEntity.insertMode == RoboticArmBlockEntity.INSERT_MODE_TOP || blockEntity.insertMode == RoboticArmBlockEntity.INSERT_MODE_SIDE_TOP)) {
-                    outputItemHandler = outputBE.getCapability(ForgeCapabilities.ITEM_HANDLER, Direction.UP).resolve().orElse(null);
+                    outputItemHandler = level.getCapability(Capabilities.ItemHandler.BLOCK, outputPos, Direction.UP);
                 }
             }
 
@@ -195,10 +197,9 @@ public class RoboticArmBlockEntity extends BlockEntity implements MenuProvider, 
                 boolean extracted = false;
 
                 IItemHandler inputItemHandler = null;
-                BlockEntity inputBE = level.getBlockEntity(inputPos);
-                if (inputBE != null) {
+                if (level.getBlockEntity(inputPos) != null) {
                     Direction inputSide = state.getValue(RoboticArmBlock.FACING);
-                    inputItemHandler = inputBE.getCapability(ForgeCapabilities.ITEM_HANDLER, inputSide).resolve().orElse(null);
+                    inputItemHandler = level.getCapability(Capabilities.ItemHandler.BLOCK, inputPos, inputSide);
                 }
 
                 if (inputItemHandler != null) {
@@ -364,7 +365,7 @@ public class RoboticArmBlockEntity extends BlockEntity implements MenuProvider, 
                     continue;
                 }
             }
-            if (!itemStackToInsertOn.isEmpty() && !ItemStack.isSameItemSameTags(itemStack, itemStackToInsertOn)) {
+            if (!itemStackToInsertOn.isEmpty() && !ItemStack.isSameItemSameComponents(itemStack, itemStackToInsertOn)) {
                 continue;
             }
             int canMove = itemStackToInsertOn.isEmpty() ? itemStack.getMaxStackSize() : itemStackToInsertOn.getMaxStackSize() - itemStackToInsertOn.getCount();
@@ -406,8 +407,7 @@ public class RoboticArmBlockEntity extends BlockEntity implements MenuProvider, 
                 return stack;
             }
 
-            CompoundTag nbt = stack.getOrCreateTag();
-            if(nbt.getBoolean("IsFilterItem")){
+            if(ItemFilters.isMarkedFilterItem(stack)){
                 StackTraceElement[] stackTraceElements = Thread.currentThread().getStackTrace();
                 StackTraceElement calling = stackTraceElements[2];
                 String callingClass = calling.getClassName();

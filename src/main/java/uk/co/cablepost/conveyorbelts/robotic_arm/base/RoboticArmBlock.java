@@ -1,10 +1,9 @@
 package uk.co.cablepost.conveyorbelts.robotic_arm.base;
 
+import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.Containers;
-import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.MenuProvider;
 import net.minecraft.world.entity.player.Player;
@@ -27,14 +26,22 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jetbrains.annotations.Nullable;
+import uk.co.cablepost.conveyorbelts.util.ItemFilters;
 
 public class RoboticArmBlock extends BaseEntityBlock {
+    public static final MapCodec<RoboticArmBlock> CODEC = simpleCodec(properties -> new RoboticArmBlock(properties, true));
+
     public static final BooleanProperty ENABLED;
     public static final DirectionProperty FACING;
 
     static {
         ENABLED = BlockStateProperties.ENABLED;
         FACING = BlockStateProperties.HORIZONTAL_FACING;
+    }
+
+    @Override
+    protected MapCodec<? extends RoboticArmBlock> codec() {
+        return CODEC;
     }
 
     public RoboticArmBlock(Properties properties, boolean skipSetDefaultState) {
@@ -93,8 +100,7 @@ public class RoboticArmBlock extends BaseEntityBlock {
                 for(int i = 0; i < roboticArmBlockEntity.getContainerSize(); ++i) {
                     ItemStack stack = roboticArmBlockEntity.getItem(i);
 
-                    CompoundTag stackNbt = stack.getOrCreateTag();
-                    if(!stackNbt.getBoolean("IsFilterItem")){
+                    if(!ItemFilters.isMarkedFilterItem(stack)){
                         Containers.dropItemStack(level, pos.getX(), pos.getY(), pos.getZ(), stack);
                     }
                 }
@@ -121,7 +127,7 @@ public class RoboticArmBlock extends BaseEntityBlock {
     }
 
     @Override
-    public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
+    protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         if (!level.isClientSide) {
             MenuProvider screenHandlerFactory = state.getMenuProvider(level, pos);
 

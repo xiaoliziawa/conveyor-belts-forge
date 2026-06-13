@@ -9,7 +9,7 @@ import uk.co.cablepost.conveyorbelts.ConveyorBelts;
 import uk.co.cablepost.conveyorbelts.screenHandler.ConveyorBeltScreenHandler;
 
 public class ConveyorBeltScreen extends AbstractContainerScreen<ConveyorBeltScreenHandler> {
-    private static final ResourceLocation TEXTURE = new ResourceLocation(ConveyorBelts.MOD_ID, "textures/gui/container/conveyor_belt.png");
+    private static final ResourceLocation TEXTURE = ResourceLocation.fromNamespaceAndPath(ConveyorBelts.MOD_ID, "textures/gui/container/conveyor_belt.png");
 
     public ConveyorBeltScreen(ConveyorBeltScreenHandler handler, Inventory inventory, Component title) {
         super(handler, inventory, title);

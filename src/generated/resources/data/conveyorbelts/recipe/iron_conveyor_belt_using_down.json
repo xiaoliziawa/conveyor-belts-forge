@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": {
+      "item": "conveyorbelts:iron_sloped_conveyor_belt_down"
+    }
+  },
+  "pattern": [
+    "B"
+  ],
+  "result": {
+    "count": 1,
+    "id": "conveyorbelts:iron_conveyor_belt"
+  }
+}

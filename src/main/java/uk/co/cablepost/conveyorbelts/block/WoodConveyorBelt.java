@@ -46,6 +46,6 @@ public class WoodConveyorBelt extends ConveyorBelt{
     }
 
     public ResourceLocation getNextCycleBeltType(){
-        return new ResourceLocation(ConveyorBelts.MOD_ID, "wood_sloped_conveyor_belt_up");
+        return ResourceLocation.fromNamespaceAndPath(ConveyorBelts.MOD_ID, "wood_sloped_conveyor_belt_up");
     }
 }

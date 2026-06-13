@@ -1,15 +1,16 @@
 package uk.co.cablepost.conveyorbelts.block;
 
+import com.mojang.serialization.MapCodec;
 import net.minecraft.ChatFormatting;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Vec3i;
-import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.Containers;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.MenuProvider;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
@@ -38,14 +39,22 @@ import uk.co.cablepost.conveyorbelts.ConveyorBelts;
 import uk.co.cablepost.conveyorbelts.blockEntity.ConveyorBeltBlockEntity;
 import uk.co.cablepost.conveyorbelts.blockItem.ConveyorBeltBockItem;
 import uk.co.cablepost.conveyorbelts.client.ConveyorBeltsClient;
+import uk.co.cablepost.conveyorbelts.util.ItemFilters;
 
 public class ConveyorBelt extends BaseEntityBlock {
+    public static final MapCodec<ConveyorBelt> CODEC = simpleCodec(properties -> new ConveyorBelt(properties, true));
+
     public static final BooleanProperty ENABLED;
     public static final DirectionProperty FACING;
 
     static {
         ENABLED = BlockStateProperties.ENABLED;
         FACING = BlockStateProperties.HORIZONTAL_FACING;
+    }
+
+    @Override
+    protected MapCodec<? extends ConveyorBelt> codec() {
+        return CODEC;
     }
 
     public ConveyorBelt(Properties settings, boolean skipSetDefaultState) {
@@ -106,8 +115,7 @@ public class ConveyorBelt extends BaseEntityBlock {
                 for(int i = 0; i < conveyorBeltBlockEntity.getContainerSize(); ++i) {
                     ItemStack stack = conveyorBeltBlockEntity.getItem(i);
 
-                    CompoundTag stackNbt = stack.getOrCreateTag();
-                    if(!stackNbt.getBoolean("IsFilterItem")){
+                    if(!ItemFilters.isMarkedFilterItem(stack)){
                         Containers.dropItemStack(world, pos.getX(), pos.getY(), pos.getZ(), stack);
                     }
                 }
@@ -134,13 +142,18 @@ public class ConveyorBelt extends BaseEntityBlock {
     }
 
     @Override
-    public InteractionResult use(BlockState state, Level world, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
+    protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level world, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
         if(player.getItemInHand(InteractionHand.MAIN_HAND).getItem() instanceof ConveyorBeltBockItem || player.getItemInHand(InteractionHand.OFF_HAND).getItem() instanceof ConveyorBeltBockItem){
             player.displayClientMessage(Component.translatable("text.conveyorbelts.belt_place_on_belt.message").withStyle(ChatFormatting.GRAY), true);
 
-            return InteractionResult.PASS;
+            return ItemInteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION;
         }
 
+        return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+    }
+
+    @Override
+    protected InteractionResult useWithoutItem(BlockState state, Level world, BlockPos pos, Player player, BlockHitResult hit) {
         if (!world.isClientSide) {
             MenuProvider screenHandlerFactory = state.getMenuProvider(world, pos);
 

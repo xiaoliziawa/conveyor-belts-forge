@@ -108,12 +108,12 @@ public class RoboticArmModel extends Model {
     }
 
     @Override
-    public void renderToBuffer(PoseStack matrices, VertexConsumer vertices, int light, int overlay, float red, float green, float blue, float alpha) {
-        this.renderArm(matrices, vertices, light, overlay, red, green, blue, alpha);
+    public void renderToBuffer(PoseStack matrices, VertexConsumer vertices, int light, int overlay, int color) {
+        this.renderArm(matrices, vertices, light, overlay, color);
     }
 
-    public void renderArm(PoseStack matrices, VertexConsumer vertices, int light, int overlay, float red, float green, float blue, float alpha) {
-        this.root.render(matrices, vertices, light, overlay, red, green, blue, alpha);
+    public void renderArm(PoseStack matrices, VertexConsumer vertices, int light, int overlay, int color) {
+        this.root.render(matrices, vertices, light, overlay, color);
     }
 
     public void setArmAngles(float shoulderYaw, float arm_1_pitch, float elbow_pitch) {

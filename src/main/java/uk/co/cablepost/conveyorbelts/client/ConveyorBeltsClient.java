@@ -1,19 +1,20 @@
 package uk.co.cablepost.conveyorbelts.client;
 
-import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.screens.MenuScreens;
-import net.minecraft.client.KeyMapping;
-import net.minecraft.client.model.geom.ModelLayerLocation;
 import com.mojang.blaze3d.platform.InputConstants;
+import net.minecraft.client.KeyMapping;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraftforge.client.event.ClientPlayerNetworkEvent;
-import net.minecraftforge.client.event.EntityRenderersEvent;
-import net.minecraftforge.client.event.RegisterKeyMappingsEvent;
-import net.minecraftforge.event.TickEvent;
-import net.minecraftforge.common.MinecraftForge;
-import net.minecraftforge.eventbus.api.IEventBus;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.Mod;
+import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
+import net.neoforged.neoforge.client.event.ClientTickEvent;
+import net.neoforged.neoforge.client.event.EntityRenderersEvent;
+import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
+import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
+import net.neoforged.neoforge.common.NeoForge;
 import org.lwjgl.glfw.GLFW;
 import uk.co.cablepost.conveyorbelts.ConveyorBelts;
 import uk.co.cablepost.conveyorbelts.blockEntityRenderer.ConveyorBeltBlockEntityRenderer;
@@ -25,35 +26,31 @@ import uk.co.cablepost.conveyorbelts.robotic_arm.filter.FilterRoboticArmScreen;
 import uk.co.cablepost.conveyorbelts.screen.ConveyorBeltScreen;
 import uk.co.cablepost.conveyorbelts.screen.FilterConveyorBeltScreen;
 
+@Mod(value = ConveyorBelts.MOD_ID, dist = Dist.CLIENT)
 public class ConveyorBeltsClient {
 
     public static KeyMapping beltPlacementKeyBinding;
     public static boolean invertBeltPlacement = false;
 
+    public static final ModelLayerLocation ROBOTIC_ARM_MODEL_LAYER = new ModelLayerLocation(ConveyorBelts.id("robotic_arm_model_layer"), "main");
 
-    public static final ModelLayerLocation ROBOTIC_ARM_MODEL_LAYER = new ModelLayerLocation(new ResourceLocation(ConveyorBelts.MOD_ID, "robotic_arm_model_layer"), "main");//https://discord.com/channels/507304429255393322/807617488313516032/971248602196377600
+    public ConveyorBeltsClient(IEventBus modEventBus) {
+        modEventBus.addListener(this::registerScreens);
+        modEventBus.addListener(this::registerRenderers);
+        modEventBus.addListener(this::registerLayerDefinitions);
+        modEventBus.addListener(this::registerKeyMappings);
 
-    public static void register(IEventBus modEventBus) {
-        modEventBus.addListener(ConveyorBeltsClient::clientSetup);
-        modEventBus.addListener(ConveyorBeltsClient::registerRenderers);
-        modEventBus.addListener(ConveyorBeltsClient::registerLayerDefinitions);
-        modEventBus.addListener(ConveyorBeltsClient::registerKeyMappings);
-        MinecraftForge.EVENT_BUS.register(ConveyorBeltsClient.class);
+        NeoForge.EVENT_BUS.register(this);
     }
 
-    private static void clientSetup(FMLClientSetupEvent event) {
-        event.enqueueWork(() -> {
-            // Conveyor SCREENS
-            MenuScreens.register(ConveyorBelts.CONVEYOR_BELT_MENU.get(), ConveyorBeltScreen::new);
-            MenuScreens.register(ConveyorBelts.FILTER_CONVEYOR_BELT_MENU.get(), FilterConveyorBeltScreen::new);
-
-            // Arm SCREENS
-            MenuScreens.register(ConveyorBelts.ROBOTIC_ARM_MENU.get(), RoboticArmScreen::new);
-            MenuScreens.register(ConveyorBelts.FILTER_ROBOTIC_ARM_MENU.get(), FilterRoboticArmScreen::new);
-        });
+    private void registerScreens(RegisterMenuScreensEvent event) {
+        event.register(ConveyorBelts.CONVEYOR_BELT_MENU.get(), ConveyorBeltScreen::new);
+        event.register(ConveyorBelts.FILTER_CONVEYOR_BELT_MENU.get(), FilterConveyorBeltScreen::new);
+        event.register(ConveyorBelts.ROBOTIC_ARM_MENU.get(), RoboticArmScreen::new);
+        event.register(ConveyorBelts.FILTER_ROBOTIC_ARM_MENU.get(), FilterRoboticArmScreen::new);
     }
 
-    private static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
+    private void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
         //==== REGULAR ====
         event.registerBlockEntityRenderer(ConveyorBelts.WOOD_CONVEYOR_BELT_BLOCK_ENTITY.get(), ConveyorBeltBlockEntityRenderer::new);
         event.registerBlockEntityRenderer(ConveyorBelts.IRON_CONVEYOR_BELT_BLOCK_ENTITY.get(), ConveyorBeltBlockEntityRenderer::new);
@@ -85,23 +82,23 @@ public class ConveyorBeltsClient {
         event.registerBlockEntityRenderer(ConveyorBelts.NETHERITE_FILTER_ROBOTIC_ARM_BLOCK_ENTITY.get(), RoboticArmBlockEntityRenderer::new);
     }
 
-    private static void registerLayerDefinitions(EntityRenderersEvent.RegisterLayerDefinitions event) {
+    private void registerLayerDefinitions(EntityRenderersEvent.RegisterLayerDefinitions event) {
         event.registerLayerDefinition(ROBOTIC_ARM_MODEL_LAYER, RoboticArmModel::getTexturedModelData);
     }
 
-    private static void registerKeyMappings(RegisterKeyMappingsEvent event) {
+    private void registerKeyMappings(RegisterKeyMappingsEvent event) {
         beltPlacementKeyBinding = new KeyMapping(
-                "key.conveyorbelts.belt_key", // The translation key of the keybinding's name
-                InputConstants.Type.KEYSYM, // The type of the keybinding, KEYSYM for keyboard, MOUSE for mouse.
-                GLFW.GLFW_KEY_R, // The keycode of the key
-                "category.conveyorbelts" // The translation key of the keybinding's category.
+                "key.conveyorbelts.belt_key",
+                InputConstants.Type.KEYSYM,
+                GLFW.GLFW_KEY_R,
+                "category.conveyorbelts"
         );
         event.register(beltPlacementKeyBinding);
     }
 
     @SubscribeEvent
-    public static void onClientTick(TickEvent.ClientTickEvent event) {
-        if (event.phase != TickEvent.Phase.END || beltPlacementKeyBinding == null) {
+    public void onClientTick(ClientTickEvent.Post event) {
+        if (beltPlacementKeyBinding == null) {
             return;
         }
 
@@ -111,7 +108,7 @@ public class ConveyorBeltsClient {
     }
 
     @SubscribeEvent
-    public static void onPlayerLogin(ClientPlayerNetworkEvent.LoggingIn event) {
+    public void onPlayerLogin(ClientPlayerNetworkEvent.LoggingIn event) {
         invertBeltPlacement = true;
         invertBeltPlacement(false);
     }

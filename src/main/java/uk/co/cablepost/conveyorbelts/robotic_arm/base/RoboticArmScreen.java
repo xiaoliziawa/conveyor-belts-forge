@@ -10,7 +10,7 @@ import uk.co.cablepost.conveyorbelts.ConveyorBelts;
 import uk.co.cablepost.conveyorbelts.network.ConveyorBeltsNetworking;
 
 public class RoboticArmScreen extends AbstractContainerScreen<RoboticArmScreenHandler> {
-    public ResourceLocation TEXTURE = new ResourceLocation(ConveyorBelts.MOD_ID, "textures/gui/container/robotic_arm.png");
+    public ResourceLocation TEXTURE = ResourceLocation.fromNamespaceAndPath(ConveyorBelts.MOD_ID, "textures/gui/container/robotic_arm.png");
 
     public boolean insertSide;
     public boolean insertTop;

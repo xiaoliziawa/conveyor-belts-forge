@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": {
+      "item": "conveyorbelts:iron_conveyor_belt"
+    },
+    "D": {
+      "item": "minecraft:diamond"
+    },
+    "I": {
+      "item": "minecraft:iron_ingot"
+    },
+    "N": {
+      "item": "minecraft:note_block"
+    }
+  },
+  "pattern": [
+    "INI",
+    "BDB",
+    " B "
+  ],
+  "result": {
+    "count": 2,
+    "id": "conveyorbelts:iron_filter_conveyor_belt"
+  }
+}

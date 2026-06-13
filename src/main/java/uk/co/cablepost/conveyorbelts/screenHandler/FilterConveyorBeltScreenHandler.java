@@ -5,7 +5,6 @@ import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.Container;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.inventory.SimpleContainerData;
 import net.minecraft.world.inventory.ContainerData;
 import net.minecraft.world.inventory.AbstractContainerMenu;
@@ -83,8 +82,7 @@ public class FilterConveyorBeltScreenHandler extends AbstractContainerMenu {
             if(stack.isEmpty()){
                 return ItemStack.EMPTY;
             }
-            CompoundTag n = stack.getOrCreateTag();
-            if(n.getBoolean("IsFilterItem")){//If they put the item in prior to this update this will be false
+            if(ItemFilters.isMarkedFilterItem(stack)){
                 return ItemStack.EMPTY;
             }
         }
@@ -123,8 +121,7 @@ public class FilterConveyorBeltScreenHandler extends AbstractContainerMenu {
             if(oldStack.isEmpty()){
                 doFilterSet = true;
             }
-            CompoundTag oldNbt = oldStack.getOrCreateTag();
-            if(oldNbt.getBoolean("IsFilterItem")){
+            if(ItemFilters.isMarkedFilterItem(oldStack)){
                 doFilterSet = true;
             }
         }
@@ -133,16 +130,12 @@ public class FilterConveyorBeltScreenHandler extends AbstractContainerMenu {
             Slot slot = this.slots.get(slotIndex);
 
             ItemStack newStack = getCarried().copy();
-            //String namespace = Registry.ITEM.getId(newStack.getItem()).getNamespace();
 
-            //if(!Objects.equals(namespace, "itemfilters") && !Objects.equals(namespace, "bbfilters")) {//Filter items keep their NBT
-            if(!ItemFilters.IsFilterItem(newStack)) {//Filter items keep their NBT
+            if(!ItemFilters.IsFilterItem(newStack)) {//Filter items keep their components
                 newStack = new ItemStack(newStack.getItem());//Using the item instead of the item stack to show the user this ignores things like damage, stack size and enchants - for non filter items
             }
 
-            CompoundTag newNbt = newStack.getOrCreateTag();
-            newNbt.putBoolean("IsFilterItem", true);
-            newStack.save(newNbt);
+            ItemFilters.markAsFilterItem(newStack);
             slot.set(newStack);
 
             slot.setChanged();

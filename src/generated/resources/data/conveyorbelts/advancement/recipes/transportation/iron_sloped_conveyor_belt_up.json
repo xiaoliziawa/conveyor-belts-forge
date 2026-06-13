@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_belt": {
+      "conditions": {
+        "items": [
+          {
+            "items": "conveyorbelts:iron_conveyor_belt"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "conveyorbelts:iron_sloped_conveyor_belt_up"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_belt"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "conveyorbelts:iron_sloped_conveyor_belt_up"
+    ]
+  }
+}

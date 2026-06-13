@@ -1,10 +1,7 @@
 package uk.co.cablepost.conveyorbelts.screen;
 
-import com.mojang.blaze3d.platform.GlStateManager;
-import com.mojang.blaze3d.systems.RenderSystem;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
-import net.minecraft.client.renderer.GameRenderer;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvents;
@@ -15,8 +12,8 @@ import uk.co.cablepost.conveyorbelts.network.ConveyorBeltsNetworking;
 import uk.co.cablepost.conveyorbelts.screenHandler.FilterConveyorBeltScreenHandler;
 
 public class FilterConveyorBeltScreen extends AbstractContainerScreen<FilterConveyorBeltScreenHandler> {
-    private static final ResourceLocation TEXTURE = new ResourceLocation(ConveyorBelts.MOD_ID, "textures/gui/container/filter_conveyor_belt.png");
-    private static final ResourceLocation SETTINGS_TEXTURE = new ResourceLocation(ConveyorBelts.MOD_ID, "textures/gui/container/filter_conveyor_belt_settings.png");
+    private static final ResourceLocation TEXTURE = ResourceLocation.fromNamespaceAndPath(ConveyorBelts.MOD_ID, "textures/gui/container/filter_conveyor_belt.png");
+    private static final ResourceLocation SETTINGS_TEXTURE = ResourceLocation.fromNamespaceAndPath(ConveyorBelts.MOD_ID, "textures/gui/container/filter_conveyor_belt_settings.png");
 
     public boolean settingsScreen = false;
     public int outputDirectionsMode = 0;
@@ -61,22 +58,10 @@ public class FilterConveyorBeltScreen extends AbstractContainerScreen<FilterConv
     @Override
     public void render(GuiGraphics context, int mouseX, int mouseY, float delta) {
         if(settingsScreen) {
-            int i = this.leftPos;
-            int j = this.topPos;
+            this.renderBackground(context, mouseX, mouseY, delta);
             this.renderBg(context, delta, mouseX, mouseY);
-            RenderSystem.disableDepthTest();
-            com.mojang.blaze3d.vertex.PoseStack modelViewStack = RenderSystem.getModelViewStack();
-            modelViewStack.pushPose();
-            modelViewStack.translate(i, j, 0.0);
-            RenderSystem.applyModelViewMatrix();
-            RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
             this.hoveredSlot = null;
-            RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
-            context.drawString(this.font, this.title, this.titleLabelX, this.titleLabelY, 4210752, false);
-
-            modelViewStack.popPose();
-            RenderSystem.applyModelViewMatrix();
-            RenderSystem.enableDepthTest();
+            context.drawString(this.font, this.title, this.leftPos + this.titleLabelX, this.topPos + this.titleLabelY, 4210752, false);
         }
         else{
             super.render(context, mouseX, mouseY, delta);

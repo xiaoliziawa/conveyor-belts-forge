@@ -10,6 +10,6 @@ import uk.co.cablepost.conveyorbelts.robotic_arm.base.RoboticArmScreenHandler;
 public class FilterRoboticArmScreen extends RoboticArmScreen {
     public FilterRoboticArmScreen(RoboticArmScreenHandler handler, Inventory inventory, Component title) {
         super(handler, inventory, title);
-        TEXTURE = new ResourceLocation(ConveyorBelts.MOD_ID, "textures/gui/container/filter_robotic_arm.png");
+        TEXTURE = ResourceLocation.fromNamespaceAndPath(ConveyorBelts.MOD_ID, "textures/gui/container/filter_robotic_arm.png");
     }
 }

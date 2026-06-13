@@ -1,6 +1,5 @@
 package uk.co.cablepost.conveyorbelts.robotic_arm.filter;
 
-import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.Container;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.player.Inventory;
@@ -62,9 +61,7 @@ public class FilterRoboticArmScreenHandler extends RoboticArmScreenHandler {
                 newStack = new ItemStack(newStack.getItem());
             }
 
-            CompoundTag newNbt = newStack.getOrCreateTag();
-            newNbt.putBoolean("IsFilterItem", true);
-            newStack.save(newNbt);
+            ItemFilters.markAsFilterItem(newStack);
             slot.set(newStack);
 
             slot.setChanged();

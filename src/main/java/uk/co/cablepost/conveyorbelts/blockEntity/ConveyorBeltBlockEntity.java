@@ -18,6 +18,7 @@ import net.minecraft.world.MenuProvider;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.network.chat.Component;
+import net.minecraft.core.HolderLookup;
 import net.minecraft.core.NonNullList;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -29,6 +30,7 @@ import uk.co.cablepost.conveyorbelts.block.ConveyorBelt;
 import uk.co.cablepost.conveyorbelts.block.SlopedConveyorBeltUp;
 import uk.co.cablepost.conveyorbelts.screenHandler.ConveyorBeltScreenHandler;
 import uk.co.cablepost.conveyorbelts.network.ConveyorBeltsNetworking;
+import uk.co.cablepost.conveyorbelts.util.ItemFilters;
 
 import java.util.Objects;
 
@@ -51,9 +53,9 @@ public class ConveyorBeltBlockEntity extends BlockEntity implements MenuProvider
     }
 
     @Override
-    public void saveAdditional(CompoundTag tag) {
+    public void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
 
-        ContainerHelper.saveAllItems(tag, items, true);
+        ContainerHelper.saveAllItems(tag, items, true, registries);
         tag.putIntArray("TransferCooldownCounter", transferCooldownCounter);
         tag.putIntArray("TransferSidewaysOffset", transferSidewaysOffset);
         tag.putIntArray("SlotActuallyHasItem", slotActuallyHasItem);
@@ -61,16 +63,16 @@ public class ConveyorBeltBlockEntity extends BlockEntity implements MenuProvider
         tag.putIntArray("SideTransferAttempts", sideTransferAttempts);
         tag.putLongArray("SideTransferLatestAttempt", sideTransferLatestAttempt);
 
-        super.saveAdditional(tag);
+        super.saveAdditional(tag, registries);
 
     }
 
     @Override
-    public void load(CompoundTag tag) {
-        super.load(tag);
+    public void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+        super.loadAdditional(tag, registries);
 
         for (int i = 0; i < items.size(); i++) items.set(i, ItemStack.EMPTY);
-        ContainerHelper.loadAllItems(tag, items);
+        ContainerHelper.loadAllItems(tag, items, registries);
         transferCooldownCounter = tag.getIntArray("TransferCooldownCounter");
         transferSidewaysOffset = tag.getIntArray("TransferSidewaysOffset");
         slotActuallyHasItem = tag.getIntArray("SlotActuallyHasItem");
@@ -86,13 +88,13 @@ public class ConveyorBeltBlockEntity extends BlockEntity implements MenuProvider
     }
 
     @Override
-    public CompoundTag getUpdateTag() {
-        return saveWithoutMetadata();
+    public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
+        return saveWithoutMetadata(registries);
     }
 
     @Override
-    public void onDataPacket(Connection net, ClientboundBlockEntityDataPacket pkt) {
-        this.load(pkt.getTag());
+    public void onDataPacket(Connection net, ClientboundBlockEntityDataPacket pkt, HolderLookup.Provider lookupProvider) {
+        this.loadWithComponents(pkt.getTag(), lookupProvider);
     }
 
     @Override
@@ -366,8 +368,7 @@ public class ConveyorBeltBlockEntity extends BlockEntity implements MenuProvider
             }
 
             //VERY hacky
-            CompoundTag nbt = stack.getOrCreateTag();
-            if(nbt.getBoolean("IsFilterItem")){
+            if(ItemFilters.isMarkedFilterItem(stack)){
                 StackTraceElement[] stackTraceElements = Thread.currentThread().getStackTrace();
                 StackTraceElement calling = stackTraceElements[2];
                 String callingClass = calling.getClassName();
