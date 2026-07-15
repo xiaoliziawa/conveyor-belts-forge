@@ -1,0 +1,11 @@
+{
+  "replace": false,
+  "values": [
+    "conveyorbelts:wood_conveyor_belt",
+    "conveyorbelts:wood_sloped_conveyor_belt_up",
+    "conveyorbelts:wood_sloped_conveyor_belt_down",
+    "conveyorbelts:wood_filter_conveyor_belt",
+    "conveyorbelts:wood_robotic_arm",
+    "conveyorbelts:wood_filter_robotic_arm"
+  ]
+}

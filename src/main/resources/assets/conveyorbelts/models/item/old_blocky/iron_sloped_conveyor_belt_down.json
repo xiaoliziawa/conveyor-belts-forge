@@ -1,0 +1,22 @@
+{
+  "parent": "conveyorbelts:block/iron_sloped_conveyor_belt_down",
+  "display": {
+    "gui": {
+      "rotation": [
+        20,
+        -40,
+        0
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.5,
+        0.5,
+        0.5
+      ]
+    }
+  }
+}

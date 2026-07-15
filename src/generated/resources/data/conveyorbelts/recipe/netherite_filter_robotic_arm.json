@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "redstone",
+  "ingredients": [
+    "conveyorbelts:netherite_robotic_arm",
+    "minecraft:diamond"
+  ],
+  "result": {
+    "id": "conveyorbelts:netherite_filter_robotic_arm"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "I": "minecraft:gold_ingot",
+    "L": "minecraft:dried_kelp",
+    "N": "minecraft:gold_nugget"
+  },
+  "pattern": [
+    "NLN",
+    "I I"
+  ],
+  "result": {
+    "count": 8,
+    "id": "conveyorbelts:gold_conveyor_belt"
+  }
+}

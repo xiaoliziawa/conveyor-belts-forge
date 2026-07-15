@@ -1,0 +1,6 @@
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "conveyorbelts:item/wood_filter_conveyor_belt"
+  }
+}

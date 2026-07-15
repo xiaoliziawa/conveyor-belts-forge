@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": "conveyorbelts:wood_conveyor_belt"
+  },
+  "pattern": [
+    "B"
+  ],
+  "result": {
+    "id": "conveyorbelts:wood_sloped_conveyor_belt_up"
+  }
+}

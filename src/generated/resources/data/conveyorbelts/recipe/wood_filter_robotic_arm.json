@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "redstone",
+  "ingredients": [
+    "conveyorbelts:wood_robotic_arm",
+    "minecraft:diamond"
+  ],
+  "result": {
+    "id": "conveyorbelts:wood_filter_robotic_arm"
+  }
+}

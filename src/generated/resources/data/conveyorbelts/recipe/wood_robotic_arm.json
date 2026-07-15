@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "B": "#minecraft:logs",
+    "C": "minecraft:copper_ingot",
+    "P": "#minecraft:wooden_pressure_plates",
+    "S": "#minecraft:planks"
+  },
+  "pattern": [
+    "SCS",
+    " B ",
+    "PPP"
+  ],
+  "result": {
+    "count": 2,
+    "id": "conveyorbelts:wood_robotic_arm"
+  }
+}
